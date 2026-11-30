@@ -896,3 +896,48 @@ The five CSVs are registered with OGD/GODL-India collection evidence in the mani
 The 35-document production count includes the five CSV documents and should not be confused with the 20-document local database baseline recorded on 27 November 2026. Corpus expansion toward 1,500+ pages remains ongoing.
 
 **Milestone status:** D01–D10 completed. Product-level retrieval grounding, broader corpus expansion, further extraction-quality review, and loan-comparison/repayment features remain follow-on work.
+
+## Document Chunking
+
+LoanLens supports two document chunking strategies to prepare parsed documents for semantic retrieval and question answering.
+
+### Supported Strategies
+
+- **Fixed Chunking:** Divides document text into chunks of a configured token size with overlap.
+- **Structure-Aware Chunking:** Uses document structure, including page information, headings, sections, lists and tables, to create meaningful chunks.
+
+### Configuration
+
+| Setting | Description |
+|---|---|
+| `CHUNK_STRATEGY` | Selects the chunking strategy (`fixed` or `structure`) |
+| `CHUNK_TOKENS` | Target chunk size |
+| `CHUNK_OVERLAP` | Token overlap between chunks |
+
+The selected default strategy is `structure`, with a target of 400 tokens and an overlap of 60 tokens.
+
+### Chunk Storage
+
+Chunks are persisted in PostgreSQL through the `chunks` table.
+
+Each chunk stores:
+- Document reference and parent-child relationship
+- Chunking strategy and ordinal
+- Page number and page range
+- Section headings and metadata
+- Token count and SHA-256 hash
+- Chunk text
+
+### Implementation
+
+| File | Responsibility |
+|---|---|
+| `src/loanlens/ingest/chunk.py` | Fixed and structure-aware chunk generation |
+| `src/loanlens/db/chunks.py` | Chunk database operations |
+| `migrations/versions/bdf10a2e6aa2_add_chunks.py` | Creates the chunks table |
+
+### Supporting Scripts
+
+- `scripts/chunk_corpus.py` – Generate chunks for the document corpus.
+- `scripts/chunk_stats.py` – Inspect chunk statistics.
+- `scripts/check_db.py` – Check database connectivity.
