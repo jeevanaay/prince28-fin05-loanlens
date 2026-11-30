@@ -1,6 +1,6 @@
 """Pydantic response schemas for LoanLens API."""
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class Record(BaseModel):
@@ -61,3 +61,13 @@ class ParsedDocumentListResponse(BaseModel):
     limit: int
     offset: int
     items: list[ParsedDocument]
+
+
+class ParsedPage(BaseModel):
+    page_no: int
+    text: str
+    headings: list[str] = Field(default_factory=list)
+
+
+class ParsedDocumentDetail(ParsedDocument):
+    pages: list[ParsedPage]

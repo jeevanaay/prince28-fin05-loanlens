@@ -5,6 +5,7 @@ from fastapi import APIRouter, HTTPException, Query
 from loanlens.api.deps import RepositoryDep
 from loanlens.api.schemas import (
     DocumentListResponse,
+    ParsedDocumentDetail,
     ParsedDocumentListResponse,
     Record,
 )
@@ -88,6 +89,24 @@ async def list_parsed_documents(
         "offset": offset,
         "items": rows[offset : offset + limit],
     }
+
+
+@router.get("/parsed/{doc_id}", response_model=ParsedDocumentDetail)
+async def get_parsed_document(
+    doc_id: str,
+    repository: RepositoryDep,
+) -> dict:
+    """Return a parsed document with its extracted page text."""
+
+    document = await repository.get_parsed(doc_id)
+
+    if document is None:
+        raise HTTPException(
+            status_code=404,
+            detail=f"No parsed document with id '{doc_id}'.",
+        )
+
+    return document
 
 
 @router.get("/{doc_id}", response_model=Record)

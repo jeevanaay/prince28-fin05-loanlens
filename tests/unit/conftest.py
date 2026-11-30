@@ -62,6 +62,7 @@ SAMPLE = [
         "subsidy_income_limit": 800000,
     },
 ]
+
 PARSED_SAMPLE = [
     {
         "id": "DOC-001",
@@ -156,6 +157,27 @@ class FakeRepository:
             )
 
         return rows
+
+    async def get_parsed(self, document_id):
+        """Return a parsed document with its extracted page text."""
+        document = next(
+            (row for row in PARSED_SAMPLE if row["id"] == document_id),
+            None,
+        )
+
+        if document is None:
+            return None
+
+        return {
+            **document,
+            "pages": [
+                {
+                    "page_no": 1,
+                    "text": "Sample extracted document text.",
+                    "headings": ["Introduction"],
+                }
+            ],
+        }
 
     async def search_parsed(
         self,

@@ -4,6 +4,7 @@ from typing import Any, Literal
 
 from sqlalchemy import BigInteger, Text, cast, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
 
 from loanlens.db.models import Document
 
@@ -153,6 +154,55 @@ class DocumentRepository:
             )
 
         return documents
+
+    async def get_parsed(self, document_id: str) -> dict[str, Any] | None:
+        """Retrieve a parsed document with its extracted page content."""
+
+        statement = (
+            select(Document)
+            .options(selectinload(Document.pages))
+            .where(
+                Document.external_id == document_id,
+                Document.doc_type != "record",
+                Document.metadata_["extract"]["status"].astext == "ok",
+            )
+        )
+
+        document = await self.session.scalar(statement)
+
+        if document is None:
+            return None
+
+        metadata = document.metadata_ or {}
+
+        fields = (
+            "doc_kind",
+            "year",
+            "language",
+            "summary",
+            "topics",
+            "scheme",
+            "max_amount",
+            "collateral_threshold",
+            "subsidy_income_limit",
+        )
+
+        return {
+            "id": document.external_id,
+            "title": document.title,
+            "source_url": document.source_url,
+            "licence": document.licence,
+            "doc_type": document.doc_type,
+            **{field: metadata.get(field) for field in fields},
+            "pages": [
+                {
+                    "page_no": page.page_no,
+                    "text": page.text,
+                    "headings": page.headings or [],
+                }
+                for page in sorted(document.pages, key=lambda p: p.page_no)
+            ],
+        }
 
     async def get(self, document_id: str) -> dict[str, Any] | None:
         """Retrieve a loan record by its external ID."""
