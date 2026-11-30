@@ -504,3 +504,19 @@ def test_parsed_documents_reject_negative_offset(client):
     )
 
     assert r.status_code == 422
+
+
+def test_get_parsed_document_with_pages(client):
+    r = client.get("/v1/documents/parsed/DOC-001")
+
+    assert r.status_code == 200
+    body = r.json()
+    assert body["id"] == "DOC-001"
+    assert body["pages"][0]["page_no"] == 1
+    assert "Sample extracted document text" in body["pages"][0]["text"]
+
+
+def test_get_missing_parsed_document(client):
+    r = client.get("/v1/documents/parsed/UNKNOWN")
+
+    assert r.status_code == 404
