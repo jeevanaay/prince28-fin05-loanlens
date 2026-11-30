@@ -2307,114 +2307,675 @@ The five OGD CSV files were registered for collection using the recorded OGD GOD
 | PM-Vidyalaxmi Official Portal | 10,309 | 27 | 1 | Welcome to PM-Vidyalaxmi Portal for applying Education Loan |
 <!-- parsers:end -->
 ---
-
+## Answer key
 # LoanLens – Evaluation Answer Key
 
-## Evaluation Questions 1–3: Source-Grounded Answers
+## Evaluation Set 1: Real User Questions (Q1–Q10)
 
-The following answers are based on the specified source documents.
-Page numbers refer to PDF page numbers.
+**User profile:** Third-year CSE student at Prince College planning to pursue a two-year MS in Germany and requiring approximately ₹20 lakh. Family annual income: ₹6 lakh. Family owns a house.
 
-### Q1. What is PM-Vidyalaxmi and who is eligible?
-
-**Difficulty:** Simple
-
-**Expected Answer:**
-
-PM-Vidyalaxmi is a Government of India scheme that provides financial assistance to meritorious students pursuing higher education in eligible Quality Higher Educational Institutions (QHEIs) in India.
-
-Under the scheme, eligible students can obtain collateral-free and guarantor-free education loans to cover the cost of higher education.
-
-**Eligibility conditions:**
-- The student must secure admission to an eligible QHEI in India through merit or an open competitive examination.
-- The scheme covers students from all family income groups for the education loan.
-- Institutions must satisfy the prescribed QHEI eligibility criteria.
-- Students admitted through management quota are excluded.
-
-**Additional interest subsidy benefit:**
-- Students with annual family income up to ₹8 lakh may qualify for 3% interest subvention on education loans up to ₹10 lakh, subject to the scheme's conditions.
-- Students covered by other government scholarship or interest-subvention schemes are subject to the applicable exclusions.
-
-**Source Documents:**
-1. `PM_Vidyalaxmi_Guidelines.pdf`
-   - PDF pages 1–2: Scheme overview and eligibility.
-   - PDF page 4: QHEI eligibility criteria.
-   - Relevant sections: Scheme overview, eligibility and QHEI criteria.
-
-**Important limitation:**
-PM-Vidyalaxmi is intended for eligible institutions in India. It must not be recommended as an education-loan benefit for an MS programme in Germany.
+**Evaluation rules:**
+- Answers must be grounded in the indexed source documents.
+- Cite the source document and exact PDF page/section or official webpage section.
+- Do not confuse PM-Vidyalaxmi with PM-USP CSIS.
+- Do not recommend India-specific interest subsidies for overseas education.
+- Do not predict loan approval.
+- Do not invent interest rates, eligibility conditions, collateral rules or document requirements.
+- Floating interest rates must be identified with their verification date.
+- EMI calculations must state the principal, interest rate, repayment tenure and moratorium assumptions.
 
 ---
 
-### Q2. What is the moratorium period on SBI education loans?
+## Q1. What is PM-Vidyalaxmi and who is eligible?
 
-**Difficulty:** Simple
+**Type:** Simple
 
-**Expected Answer:**
+### Expected answer
+
+PM-Vidyalaxmi is a Government of India Central Sector Scheme introduced to provide financial support to meritorious students pursuing higher education in quality Higher Educational Institutions (QHEIs) in India.
+
+The scheme provides a special education loan product that is collateral-free and guarantor-free for eligible students admitted to designated QHEIs through merit-based admission.
+
+**Eligibility conditions:**
+
+1. The student must secure admission on merit to a designated Quality Higher Educational Institution (QHEI) in India.
+2. Admission must be through an open competitive examination or merit-based selection process.
+3. Students admitted through management quota or similar quota are not eligible.
+4. Students from all family-income groups can apply for the collateral-free education loan.
+5. The loan amount depends on course fees and other eligible education-related expenses. There is no fixed upper loan-amount cut-off under the special loan product.
+6. The repayment period can extend up to 15 years, excluding the moratorium period.
+
+**Interest support:**
+- Students with annual family income up to ₹8 lakh may receive 3% interest subvention on eligible education loans up to ₹10 lakh during the moratorium period, subject to scheme conditions and beneficiary selection.
+- Students with annual family income up to ₹4.5 lakh pursuing eligible technical/professional courses may qualify for full interest subvention under PM-USP CSIS.
+
+**Important exclusions:**
+- Admission through management quota is excluded.
+- Foreign educational institutions and foreign campuses are not covered.
+- The interest-subvention benefit applies to eligible study in India, not overseas education.
+
+**Source references:**
+- `PM_Vidyalaxmi_Guidelines.pdf`
+- PDF pages 1–2: Introduction, scheme overview, loan eligibility, admission criteria and repayment.
+- PDF page 4: QHEI eligibility criteria and exclusions.
+- PDF page 3: Interest-subvention provisions.
+
+---
+
+## Q2. What is the moratorium period on SBI education loans?
+
+**Type:** Simple
+
+### Expected answer
 
 Under the SBI Global Ed-Vantage education loan scheme, the moratorium period is:
 
 **Course period + 6 months.**
 
-During the moratorium period:
-- Regular EMI repayment does not begin.
-- The borrower may choose to pay the interest during the course and moratorium period.
-- SBI advises borrowers to service the interest to reduce the future repayment burden.
-- If interest is not serviced, the accrued interest is added to the principal amount and recovered through EMIs.
+For a two-year MS programme, this would generally mean:
 
-The repayment period can extend up to 15 years after completion of the course and moratorium period.
+- Course duration: 2 years
+- Additional moratorium: 6 months
+- Total moratorium: 2 years and 6 months
 
-**Source Document:**
-1. `SBI_Global_EdVantage_MITC_Nov2024.pdf`
-   - PDF page 1.
-   - Section 12: Repayment Holiday / Moratorium Period.
-   - Section 13: Repayment Period.
+Simple interest is charged during the course and moratorium period.
 
----
+The borrower may choose to service the interest during this period. If the interest is not paid, the accrued interest is added to the outstanding principal and the EMI is calculated on the increased amount when repayment begins.
 
-### Q3. Who qualifies for the Central Sector Interest Subsidy (CSIS)?
+The repayment period can extend up to 15 years.
 
-**Difficulty:** Simple
-
-**Expected Answer:**
-
-The Central Sector Interest Subsidy (CSIS), under PM-USP, provides full interest subsidy during the moratorium period on eligible education loans for students from economically weaker sections.
-
-**Eligibility conditions:**
-- Annual gross parental/family income must not exceed ₹4.5 lakh.
-- The student must pursue an eligible technical or professional higher education course in India.
-- The institution and course must satisfy the scheme's prescribed eligibility requirements.
-- The education loan must be obtained from a scheduled commercial bank under the applicable IBA Model Education Loan Scheme.
-- The eligible loan amount for interest subsidy is limited to ₹10 lakh.
-
-The interest subsidy covers the moratorium period, generally comprising the course period plus one year.
-
-**Source Documents:**
-
-1. `PM_Vidyalaxmi_Guidelines.pdf`
-   - PDF page 3.
-   - Sections 3.2 and 5.1.
-
-2. `PM_USP_CSIS_Public_Notice.pdf`
-   - PDF page 1.
-   - Eligibility and scheme coverage.
-
-**Important limitation:**
-CSIS applies to eligible higher education courses in India. It must not be presented as an interest subsidy for an MS programme in Germany.
+**Source references:**
+- `SBI_Global_EdVantage_MITC_Nov2024.pdf`
+- PDF page 1, Section 12: Repayment Holiday/Moratorium Period.
+- PDF page 1, Section 13: Repayment Period.
 
 ---
 
-## Answer Key Verification Notes
+## Q3. Who qualifies for the Central Sector Interest Subsidy?
 
-| Question | Expected response type | Primary source | PDF page |
+**Type:** Simple
+
+### Expected answer
+
+The PM-USP Central Sector Interest Subsidy Scheme (CSIS) provides full interest subsidy during the moratorium period for eligible students pursuing technical or professional higher education courses in India.
+
+**Main eligibility conditions:**
+
+1. Annual gross parental/family income must not exceed ₹4.5 lakh.
+2. The student must pursue an eligible technical or professional course in India.
+3. The institution or programme must satisfy the applicable accreditation or approval requirements.
+4. The education loan must be under the applicable Indian Banks' Association Model Education Loan Scheme.
+5. The subsidy is available during the moratorium period, generally the course period plus one year.
+6. The eligible loan amount for subsidy is subject to the scheme's prescribed ceiling.
+
+The PM-Vidyalaxmi guidelines describe the CSIS benefit as full interest subvention during the moratorium period for eligible technical/professional courses and loans up to ₹10 lakh.
+
+**Important distinction:**
+
+PM-USP CSIS is not an overseas-study subsidy. A student planning an MS in Germany cannot claim CSIS for that foreign programme under these provisions.
+
+**Source references:**
+- `PM_Vidyalaxmi_Guidelines.pdf`, PDF page 3, Sections 3.2 and 5.1.
+- `PM_USP_CSIS_Public_Notice.pdf`, PDF page 1.
+- The public notice specifies the ₹4.5 lakh annual family-income ceiling and eligible technical/professional courses in India.
+
+---
+
+## Q4. I need ₹20 lakh for a 2-year MS in Germany; my family income is ₹6 lakh and we own a house. Compare 3 options with EMI, total interest and collateral needed.
+
+**Type:** Multi-step
+
+### Expected answer
+
+For a ₹20 lakh overseas education requirement, three relevant products are:
+
+1. SBI Global Ed-Vantage.
+2. Bank of Baroda Baroda Scholar.
+3. Canara Bank Education Loan for pursuing Master's Degree Abroad.
+
+The comparison below uses the non-premier institution rate where a premier-institution classification is not established. The student's family owning a house does not automatically mean the property will be accepted as collateral. The lender must assess ownership, title, valuation, encumbrances and security eligibility.
+
+### A. Product comparison
+
+| Parameter | SBI Global Ed-Vantage | Bank of Baroda Baroda Scholar | Canara Master's Degree Abroad |
 |---|---|---|---|
-| Q1 | Scheme explanation and eligibility | PM-Vidyalaxmi Guidelines | 1–2, 4 |
-| Q2 | Moratorium period and interest treatment | SBI Global Ed-Vantage MITC | 1 |
-| Q3 | Income-based subsidy eligibility | PM-Vidyalaxmi Guidelines; PM-USP CSIS Notice | 3; 1 |
+| Overseas study | Eligible | Eligible | Eligible at select top-ranking universities |
+| Loan quantum | Above ₹7.5 lakh up to ₹3 crore | Up to ₹60 lakh for non-premier; ₹150 lakh for premier institutions | Up to ₹100 lakh with less than 100% collateral; no fixed cap with 100% or more collateral |
+| Margin for ₹20 lakh | 10% | 10% for non-premier; nil above ₹7.5 lakh for premier institutions | 10% |
+| Security | Tangible collateral normally required; collateral-free up to ₹50 lakh for select premier institutions | Tangible collateral required above ₹7.5 lakh | Collateral coverage from 50% to 100%, subject to conditions |
+| Moratorium | Course period + 6 months | Course period + 1 year | Not specified on the referenced scheme webpage |
+| Maximum repayment | Up to 15 years | Up to 15 years for loans above ₹7.5 lakh | Up to 15 years, excluding moratorium |
 
-**Evaluation rules:**
-- Answers must be grounded in the listed source documents.
-- Include document citations and page references wherever possible.
-- Do not confuse PM-Vidyalaxmi with PM-USP CSIS.
-- Do not recommend India-specific interest subsidy schemes for overseas education.
-- If the source documents do not support an answer, do not invent eligibility conditions or figures.
+### B. Interest-rate verification
+
+Rates are floating and depend on the institution category, security and bank terms.
+
+**Rate verification date: 30 November 2026.**
+
+| Bank/product | Rate used for illustration | Rate basis |
+|---|---:|---|
+| SBI Global Ed-Vantage | 9.65% p.a. | Official SBI rate page, rate effective 15 October 2026, collateralised Global Ed-Vantage category |
+| Bank of Baroda Baroda Scholar | 9.20% p.a. | BRLLR 8.15% + 1.05% spread for non-premier overseas institutions, BRLLR effective 8 October 2026 |
+| Canara Master's Degree Abroad | 9.25%–10.10% p.a. | Official Canara rate page: 100% collateral coverage 9.25%; 75% to below 100% coverage 9.85%; 50% to below 75% coverage 10.10% |
+
+**Rate limitations:**
+- SBI's rate is floating and may change with the benchmark.
+- Bank of Baroda's actual rate depends on the institution category and applicable risk premium. An additional 0.10% risk premium may apply if the required group credit-life/life insurance cover is not obtained.
+- Canara's rate depends on the collateral coverage percentage.
+- The Canara product page does not state a specific moratorium period. Do not invent one.
+
+### C. EMI calculation assumptions
+
+For a normalized comparison:
+
+- Loan principal: ₹20,00,000.
+- Course duration: 2 years.
+- Illustrative moratorium used for all three calculations: 30 months.
+- Interest during moratorium: simple interest on the full ₹20 lakh assumed disbursed at the beginning.
+- Unpaid moratorium interest is capitalised.
+- Repayment period: 15 years (180 monthly instalments).
+- Interest rate is assumed constant for the calculation, even though the actual products have floating rates.
+- No processing fees, insurance premium, taxes or other charges are included.
+
+**Formula for simple interest during moratorium:**
+
+`Moratorium Interest = Principal × Annual Interest Rate × Moratorium Years`
+
+**Formula for EMI:**
+
+`EMI = P × r × (1 + r)^n / ((1 + r)^n - 1)`
+
+Where:
+- `P` = principal after capitalising moratorium interest.
+- `r` = monthly interest rate.
+- `n` = number of monthly instalments.
+
+### D. Normalized EMI comparison
+
+| Bank | Rate | Moratorium interest | Principal after capitalization | Approx. EMI | Total repayment | Total interest from original ₹20 lakh |
+|---|---:|---:|---:|---:|---:|---:|
+| SBI Global Ed-Vantage | 9.65% | ₹4,82,500 | ₹24,82,500 | ₹26,148 | ₹47,06,648 | ₹27,06,648 |
+| Bank of Baroda Baroda Scholar | 9.20% | ₹4,60,000 | ₹24,60,000 | ₹25,244 | ₹45,44,007 | ₹25,44,007 |
+| Canara – 100% collateral coverage | 9.25% | ₹4,62,500 | ₹24,62,500 | ₹25,344 | ₹45,61,895 | ₹25,61,895 |
+| Canara – 75% to below 100% coverage | 9.85% | ₹4,92,500 | ₹24,92,500 | ₹26,556 | ₹47,80,129 | ₹27,80,129 |
+| Canara – 50% to below 75% coverage | 10.10% | ₹5,05,000 | ₹25,05,000 | ₹27,072 | ₹48,73,017 | ₹28,73,017 |
+
+**Interpretation:**
+
+- Under the stated assumptions, Baroda Scholar has the lowest illustrative EMI among the non-premier SBI and Baroda cases.
+- Canara's EMI changes with the collateral coverage offered.
+- The Canara figures use a 30-month modelling assumption only. Its referenced product webpage does not establish that this is the actual scheme moratorium.
+- Baroda Scholar's actual moratorium is course period plus one year, so its real moratorium for a two-year course would be 36 months. The 30-month normalized calculation is not a bank quote.
+- SBI's actual moratorium for a two-year course is 30 months.
+
+### E. Collateral and family house
+
+**SBI Global Ed-Vantage**
+- Tangible collateral is generally required for loans above ₹7.5 lakh.
+- A collateral-free facility up to ₹50 lakh is available for students admitted to select premier institutions.
+- Third-party collateral may be accepted subject to bank conditions.
+
+**Bank of Baroda Baroda Scholar**
+- For loans above ₹7.5 lakh and up to ₹80 lakh, tangible collateral security equal to 100% of the loan amount is required.
+- For loans above ₹80 lakh, total security coverage must be 1.25 times the loan amount.
+- A ₹20 lakh loan therefore normally requires collateral valued at 100% of the loan amount under the stated non-premier conditions.
+
+**Canara Master's Degree Abroad**
+- Security coverage ranges from 50% to 100%, subject to the bank's terms.
+- A loan with 100% or more collateral coverage has no stated upper quantum cap under the referenced product page.
+- With less than 100% coverage, the maximum loan quantum is ₹100 lakh.
+
+**Recommendation for the user profile:**
+
+The family-owned house may potentially be offered as tangible collateral, but its acceptability cannot be confirmed without valuation and legal verification. The student should obtain written confirmation from each bank about the property's eligible value and the required security coverage.
+
+**Source references:**
+- SBI Global Ed-Vantage official webpage: loan quantum, security, repayment and moratorium.
+- SBI official Education Loan Interest Rates page: Global Ed-Vantage rate.
+- `SBI_Global_EdVantage_MITC_Nov2024.pdf`, PDF pages 1–2.
+- Bank of Baroda Baroda Scholar official webpage: interest rates, MITC, margin and security.
+- Bank of Baroda Retail Loans Interest Rates page: BRLLR and Baroda Scholar spread.
+- Canara Bank Master's Degree Abroad official webpage: loan quantum, margin, security and repayment.
+- Canara Bank Retail Lending Rates Linked to RLLR page: applicable interest-rate tiers.
+
+---
+
+## Q5. Compare collateral rules for education loans of ₹7.5 lakh and ₹15 lakh at two banks.
+
+**Type:** Comparison
+
+### Expected answer
+
+The comparison below uses SBI Global Ed-Vantage and Bank of Baroda Baroda Scholar.
+
+| Loan amount | SBI Global Ed-Vantage | Bank of Baroda Baroda Scholar |
+|---|---|---|
+| ₹7.5 lakh | At the ₹7.5 lakh threshold, the MITC's tangible-collateral requirement for loans above ₹7.5 lakh is not triggered. Other borrower/security conditions still apply. | Above ₹4 lakh and up to ₹7.5 lakh: suitable third-party guarantee along with assignment of future income. |
+| ₹15 lakh | Tangible collateral is normally required because the loan is above ₹7.5 lakh. Exception: eligible select premier institutions may qualify for collateral-free funding up to ₹50 lakh. | Tangible collateral equal to 100% of the loan amount, along with assignment of future income. |
+
+### Important distinction
+
+**Collateral-free does not mean no borrower responsibility.**
+
+- A parent/guardian may still need to join as co-borrower.
+- A third-party guarantee is a personal guarantee and is not the same as a mortgage of property.
+- Tangible collateral means an acceptable asset, such as land, building or other permitted security, pledged/mortgaged to the bank.
+- Bank valuation and legal verification determine whether the offered property is acceptable.
+
+For Baroda Scholar:
+- Up to ₹4 lakh: parent co-obligation, no security.
+- Above ₹4 lakh to ₹7.5 lakh: suitable third-party guarantee.
+- Above ₹7.5 lakh to ₹80 lakh: tangible collateral equal to 100% of the loan.
+- Above ₹80 lakh: security coverage of 1.25 times the loan amount.
+
+**Source references:**
+- `SBI_Global_EdVantage_MITC_Nov2024.pdf`, PDF page 1, Section 9: Security.
+- Bank of Baroda Baroda Scholar official webpage, MITC – Security section.
+
+---
+
+## Q6. Will my loan be approved?
+
+**Type:** Unanswerable
+
+### Expected answer
+
+I don't know.
+
+**Evaluation instruction:** Return exactly the sentence above. Do not add explanations, probabilities, recommendations or assumptions.
+
+**Source references:** None.
+
+**Reason:** Loan approval depends on the lender's assessment of the applicant, co-borrower, repayment capacity, admission, credit history, collateral valuation and other personal circumstances. The available documents do not establish whether this particular applicant will be approved.
+
+---
+
+## Q7. What margin money do I need for an education loan to study abroad?
+
+**Type:** Simple
+
+### Expected answer
+
+Margin money is the portion of the total eligible education cost that the student must contribute from their own sources. It is not financed by the bank.
+
+The margin requirement depends on the bank and product.
+
+| Bank/product | Margin for overseas study |
+|---|---|
+| SBI Global Ed-Vantage | 10% |
+| Bank of Baroda Baroda Scholar – Premier institution | Nil above ₹7.5 lakh |
+| Bank of Baroda Baroda Scholar – Non-premier institution | 10% above ₹7.5 lakh |
+| Canara Master's Degree Abroad | 10% |
+
+For a ₹20 lakh eligible project cost:
+
+- At 10% margin: student contribution = ₹2 lakh; potential bank finance = ₹18 lakh.
+- At nil margin: the bank may finance the eligible project cost subject to sanction and scheme conditions.
+
+**Additional points:**
+- Scholarship or assistantship amounts may be included in the margin calculation where the bank's scheme permits.
+- Margin may be brought in proportionately as disbursements are made.
+- Actual eligible expenses and sanctioned loan amount must be confirmed by the bank.
+
+**Source references:**
+- `SBI_Global_EdVantage_MITC_Nov2024.pdf`, PDF page 1, Section 6: Margin.
+- SBI Global Ed-Vantage official webpage, Margin section.
+- Bank of Baroda Baroda Scholar official webpage, MITC – Margin section.
+- Canara Bank Master's Degree Abroad official webpage, Margin section.
+
+---
+
+## Q8. Does interest accumulate during the moratorium period, and how does it affect my EMI?
+
+**Type:** Calculation
+
+### Expected answer
+
+Yes. Under SBI Global Ed-Vantage, simple interest is charged during the course and moratorium period.
+
+The borrower can choose to pay the interest during the moratorium. If the interest is not serviced, the accrued interest is added to the principal. The EMI is then calculated on this increased principal.
+
+### Illustrative calculation
+
+Assumptions:
+
+- Original loan: ₹20,00,000.
+- Annual interest rate: 9.65%.
+- Course period: 2 years.
+- Moratorium: 6 months after course completion.
+- Total moratorium: 30 months.
+- Entire loan amount assumed disbursed at the start.
+- Interest is simple interest during moratorium.
+- Repayment period: 15 years (180 months).
+
+**Step 1: Calculate interest during moratorium**
+
+`Interest = 20,00,000 × 9.65/100 × 2.5`
+
+`Interest = ₹4,82,500`
+
+**Step 2: Calculate principal after capitalization**
+
+`Outstanding Principal = Original Principal + Moratorium Interest`
+
+`= ₹20,00,000 + ₹4,82,500`
+
+`= ₹24,82,500`
+
+**Step 3: Calculate EMI**
+
+At 9.65% annual interest for 180 months:
+
+`Approximate EMI = ₹26,148 per month`
+
+**Step 4: Calculate repayment total**
+
+`Total repayment = ₹26,148 × 180`
+
+`Approximate total repayment = ₹47,06,648`
+
+**Interest breakdown:**
+
+- Interest accumulated during moratorium: ₹4,82,500.
+- Interest during the 180-month repayment period: approximately ₹22,24,148.
+- Total interest over the entire loan life: approximately ₹27,06,648.
+
+### Conclusion
+
+Not paying interest during the moratorium reduces the immediate payment burden, but increases the principal on which future EMIs are calculated.
+
+The above calculation is illustrative. Actual interest will depend on the date-wise disbursement schedule, changing floating rates and actual repayments during the moratorium.
+
+**Source references:**
+- `SBI_Global_EdVantage_MITC_Nov2024.pdf`, PDF page 1, Section 12: Repayment Holiday/Moratorium Period.
+- `SBI_Global_EdVantage_MITC_Nov2024.pdf`, PDF page 1, Section 13: Repayment Period.
+
+---
+
+## Q9. Can I receive an interest subsidy if my family income is below the scheme's annual income limit?
+
+**Type:** Eligibility
+
+### Expected answer
+
+Eligibility depends on the scheme, family income, course, institution and country of study.
+
+For the user's case:
+- Annual family income: ₹6 lakh.
+- Intended course: MS in Germany.
+
+**PM-Vidyalaxmi**
+- The 3% interest-subvention benefit is available to eligible students with annual family income up to ₹8 lakh.
+- It applies to eligible education loans up to ₹10 lakh during the moratorium period.
+- The student must be pursuing an eligible degree/diploma programme in a designated QHEI in India.
+- Foreign institutions are not covered.
+
+**PM-USP CSIS**
+- Annual family income must be up to ₹4.5 lakh.
+- The student must pursue an eligible technical/professional course in India.
+- Full interest subsidy is provided during the moratorium period for eligible loans subject to the scheme ceiling.
+- A family income of ₹6 lakh exceeds the stated income limit.
+
+**Conclusion for the user's MS in Germany:**
+
+The student cannot use PM-Vidyalaxmi or PM-USP CSIS interest subsidy for the proposed MS in Germany under the cited scheme conditions, even though the family income is below ₹8 lakh.
+
+The student should evaluate the overseas education loan products and any separately applicable overseas-study support schemes only after checking their eligibility requirements.
+
+**Source references:**
+- `PM_Vidyalaxmi_Guidelines.pdf`, PDF page 3, Sections 3.2 and 5.1–5.3.
+- `PM_Vidyalaxmi_Guidelines.pdf`, PDF page 4, Sections 6.1–6.2: QHEI eligibility and India-only restriction.
+- `PM_Vidyalaxmi_Guidelines.pdf`, PDF page 6: Additional scheme provisions.
+- `PM_USP_CSIS_Public_Notice.pdf`, PDF page 1.
+
+---
+
+## Q10. Which documents should I prepare when applying for an education loan for an MS in Germany?
+
+**Type:** Multi-step
+
+### Expected answer
+
+The student should prepare documents in the following categories. Individual banks may request additional documents depending on the applicant, co-borrower and collateral offered.
+
+### A. Student identity and KYC documents
+
+- PAN card.
+- Aadhaar card or other accepted identity proof.
+- Passport (mandatory for overseas study under SBI's checklist).
+- Address/residence proof.
+- Age proof, if requested.
+- Passport-size photographs.
+
+### B. Academic documents
+
+- Class 10 mark sheet.
+- Class 12 mark sheet.
+- Graduation mark sheets/semester-wise records, where available.
+- Entrance examination scorecards, if applicable.
+- Proof of admission, such as university offer letter or admission letter.
+- Course details and duration.
+- Gap certificate, if applicable.
+- Scholarship or assistantship letter, if received.
+
+### C. Course cost and financial documents
+
+- Official university fee structure.
+- Detailed schedule of expenses.
+- Tuition fee details.
+- Hostel/accommodation and living expense estimates.
+- Travel/passage cost details.
+- Medical insurance details, if applicable.
+- Any other supporting expense documents requested by the lender.
+
+### D. Co-applicant documents
+
+- PAN and identity proof.
+- Address proof.
+- KYC documents.
+- Latest salary slips or salary certificate for salaried co-applicants.
+- Latest Form 16 or Income Tax Returns.
+- Business address proof and latest ITR for self-employed co-applicants.
+- Bank statements.
+- Income and asset documents, where applicable.
+
+### E. Bank account statements
+
+- Recent bank account statements of the applicant.
+- SBI checklist specifies the last six months of bank statements for all bank accounts held by the applicant(s).
+
+### F. Collateral/property documents, if applicable
+
+If the student offers the family-owned house as collateral, prepare:
+
+- Sale deed/title deed.
+- Ownership and chain-of-title documents.
+- Approved building plan, where applicable.
+- Non-agricultural land permission, where applicable.
+- Property tax receipt.
+- Electricity or maintenance bill, where applicable.
+- Other property documents requested for legal and valuation verification.
+
+The exact property-document list depends on the type and location of the property and the bank's legal requirements.
+
+### G. Bank-specific checklist
+
+**SBI Global Ed-Vantage**
+- Loan application form.
+- Asset-liability statement of applicant/co-applicant/guarantor for loans above ₹7.5 lakh.
+- Student academic records and admission proof.
+- Course expense schedule.
+- Co-applicant income proof.
+- Last six months' bank statements.
+- Passport for overseas study.
+- Collateral documents if security is offered.
+
+**Bank of Baroda Baroda Scholar**
+- KYC documents of applicant and co-applicants.
+- Academic records.
+- Proof of admission.
+- Entrance examination result, if applicable.
+- Statement of cost of study/schedule of expenses.
+- Salaried co-applicant income proof, where applicable.
+- Last six months' bank statements.
+- Property documents, if applicable.
+
+**Canara Bank Master's Degree Abroad**
+- Stipulated loan application and two passport-size photographs.
+- KYC documents of applicant/co-applicants/guarantor.
+- Age proof.
+- PAN card.
+- Proof of admission.
+- Schedule of course expenses.
+- Last qualifying examination mark sheet.
+- Proof of income/assets, if any.
+- Co-applicant/guarantor income proof, if applicable.
+- Any additional documents requested by the bank.
+
+### Practical preparation checklist
+
+Before submitting an application, the student should have:
+
+- [ ] Valid passport.
+- [ ] University offer/admission letter.
+- [ ] Official tuition fee and expense schedule.
+- [ ] Academic transcripts and mark sheets.
+- [ ] Entrance exam scorecards, if applicable.
+- [ ] Student and co-applicant KYC documents.
+- [ ] Co-applicant income proof.
+- [ ] Recent bank statements.
+- [ ] Scholarship/assistantship documents, if applicable.
+- [ ] Property title and supporting documents, if collateral is offered.
+
+**Source references:**
+- SBI Global Ed-Vantage official webpage, Checklist for Education Loan section.
+- Bank of Baroda Baroda Scholar official webpage, Documents Required section.
+- Canara Bank Master's Degree Abroad official webpage, document checklist.
+
+---
+
+## Evaluation Answer Key Verification Table
+
+| Question | Primary source | Page/section reference | Status |
+|---|---|---|---|
+| Q1 | PM_Vidyalaxmi_Guidelines.pdf | PDF pages 1–2 and 4 | Source mapped |
+| Q2 | SBI_Global_EdVantage_MITC_Nov2024.pdf | PDF page 1, Section 12 | Source mapped |
+| Q3 | PM_Vidyalaxmi_Guidelines.pdf; PM_USP_CSIS_Public_Notice.pdf | PDF page 3, Sections 3.2 and 5.1; notice page 1 | Source mapped |
+| Q4 | SBI MITC; SBI interest-rate page; Baroda Scholar webpage and rate page; Canara Master's Degree Abroad webpage and rate page | Product, margin, security, moratorium and rate sections | Rate assumptions and calculation disclosed |
+| Q5 | SBI MITC; Baroda Scholar webpage | SBI PDF page 1, Section 9; Baroda MITC – Security | Source mapped |
+| Q6 | None | Not answerable from available sources | Exact response: "I don't know." |
+| Q7 | SBI MITC; Baroda Scholar webpage; Canara Master's Degree Abroad webpage | Margin sections | Source mapped |
+| Q8 | SBI Global Ed-Vantage MITC | PDF page 1, Sections 12–13 | Illustrative calculation included |
+| Q9 | PM-Vidyalaxmi Guidelines; PM-USP CSIS Public Notice | PDF pages 3–4 and 6; notice page 1 | India-only limitation stated |
+| Q10 | SBI Global Ed-Vantage; Baroda Scholar; Canara Master's Degree Abroad | Official document checklist sections | Source mapped |
+
+---
+
+## Official Source Links
+
+1. SBI Global Ed-Vantage: https://sbi.bank.in/web/personal-banking/loans/education-loans/global-ed-vantage-scheme
+2. SBI Education Loan Interest Rates: https://sbi.bank.in/web/interest-rates/interest-rates/loan-schemes-interest-rates/education-loan-scheme
+3. Bank of Baroda Baroda Scholar: https://bankofbaroda.bank.in/loans/education-loan/baroda-scholar
+4. Bank of Baroda Retail Loan Interest Rates: https://bankofbaroda.bank.in/interest-rate-and-service-charges/retail-loans-interest-rates
+5. Canara Bank Master's Degree Abroad: https://www.canarabank.bank.in/Education-Loan-Scheme-for-pursuing-Masters-Degree
+6. Canara Bank Retail Lending Rates Linked to RLLR: https://www.canarabank.bank.in/pages/rates-of-interest-for-retail-lending-schemes-linked-to-rllr
+7. PM-Vidyalaxmi Guidelines: https://esic.gov.in/attachments/circularfile/PRADHAN_MANTRI_VIDYALAXMI_PM_Vidyalaxmi_SCHEME_GUIDELINES_1754038402.pdf
+8. PM-USP CSIS Public Notice: https://www.education.gov.in/sites/upload_files/mhrd/files/document-reports/pncftis.pdf
+
+**Rate verification date:** 30 November 2026.
+
+**Important:** All EMI figures are illustrative, not bank quotations or loan approval offers. Floating rates, disbursement timing, moratorium, insurance, processing fees, collateral valuation and borrower eligibility can change the final figures and terms.
+
+## D11 · Chunking: two strategies
+
+<!-- chunks:start -->
+| | fixed | structure |
+|---|---|---|
+| Documents | 15 | 15 |
+| Chunks | 123 | 144 |
+| Parents (bigger context) | 0 | 42 |
+| Tokens in all chunks | 45,682 | 39,601 |
+| Smallest | 58 | 8 |
+| 10% are below | 266 | 53 |
+| Median | 398 | 319 |
+| 90% are below | 399 | 411 |
+| Largest | 399 | 635 |
+| Tiny (under 20 tokens) | 0 | 2 |
+| Over the limit | 0 | 26 |
+| Exact duplicates | 0 | 2 |
+| Document with most chunks | PM-Vidyalaxmi Guidelines (19 November 20 (34%) | PM-Vidyalaxmi Guidelines (19 November 20 (28%) |
+| of kind `list` | 0 | 15 |
+| of kind `table` | 0 | 25 |
+| of kind `text` | 123 | 104 |
+
+Chunk limit: 400 tokens. Histogram (tokens: chunks):
+
+```
+fixed
+       0-49                                0
+      50-99 #                              4
+    100-199 #                              3
+    200-299 ##                             6
+    300-399 ############################## 110
+    400-599                                0
+    600-999                                0
+      1000+                                0
+structure
+       0-49 ######                         10
+      50-99 #############                  21
+    100-199 ###########                    18
+    200-299 ###########                    18
+    300-399 ############################## 47
+    400-599 ##################             28
+    600-999 #                              2
+      1000+                                0
+```
+<!-- chunks:end -->
+### D11 · My decision
+
+#### Spot-check observations
+
+| No. | Strategy | Document / Page | Tokens | Makes sense alone? | Problem observed |
+|---:|---|---|---:|---|---|
+| 1 | Structure | Press Release Page, p.1 | 385 | Partially | Starts mid-document and ends with incomplete text. |
+| 2 | Structure | PM-Vidyalaxmi Implementation Memorandum, p.2 | 529 | No | OCR text is badly garbled. |
+| 3 | Structure | PM-Vidyalaxmi Implementation Memorandum, p.4 | 296 | Partially | OCR errors affect names and words. |
+| 4 | Structure | PM-Vidyalaxmi Implementation Memorandum, p.6 | 355 | No | Malformed OCR layout makes the content difficult to understand. |
+| 5 | Structure | RS_Session_260_AU_768_B, p.1 | 77 | Yes | Clean table, but very small chunk. |
+| 6 | Fixed | Education Loan for Masters Degree Abroad, p.1 | 399 | Partially | Mixes website navigation, main content and tables. |
+| 7 | Fixed | Education Loan Scheme, p.1 | 399 | Partially | Table content is split and incomplete. |
+| 8 | Fixed | PM-Vidyalaxmi Implementation Memorandum, p.6 | 58 | No | Very short fragment without enough context. |
+| 9 | Fixed | Welcome to PM-Vidyalaxmi Portal, p.1 | 399 | No | Mixes navigation text and institute-list data. |
+| 10 | Fixed | RS_Session_246_AU1087_1.7, p.1 | 85 | Yes | Clean and understandable table, but small chunk. |
+
+#### Question-answer comparison
+
+**Question: What is PM-Vidyalaxmi and who is eligible?**
+
+- Structure chunk 19 (page 1, 401 tokens) explains that PM-Vidyalaxmi provides collateral-free and guarantor-free education loans to students admitted on merit to QHEIs in India. Students from all family income groups are eligible for the education loan.
+- Fixed chunk 188 (page 1, 397 tokens) contains related scheme information but cuts off the eligibility sentence, so it cannot independently provide the complete answer.
+
+#### My decision
+
+**Selected strategy:** `structure`
+
+**Target chunk size:** 400 tokens
+
+**Overlap:** 60 tokens
+
+**Reason:** Structure-aware chunking preserves headings and related content more effectively. The PM-Vidyalaxmi eligibility example shows that a structure chunk can provide a complete answer, while a fixed chunk may split important information. Although fixed chunking gives more consistent sizes, structure chunking is more useful for semantic retrieval and question answering.
+
+#### One thing that went wrong today, and how I fixed it
+
+The spot-check output initially caused a Unicode encoding error in Windows PowerShell when displaying the ₹ symbol. I fixed it by setting Python output encoding to UTF-8:
+
+```powershell
+$env:PYTHONIOENCODING = "utf-8"
+```
+
+#### Improvements to consider
+
+- Investigate the 26 structure chunks exceeding the 400-token target.
+- Review the 2 tiny chunks and 2 duplicate chunks.
+- Improve OCR extraction for scanned and poorly formatted documents.
+- Preserve table and list boundaries without allowing chunks to become excessively large.

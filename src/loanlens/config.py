@@ -48,7 +48,11 @@ class Settings(BaseSettings):
     ingest_concurrency: int = 2  # documents a worker handles at the same time
     ingest_rpm: float = 12.0  # model calls per minute, shared by those documents
     ingest_job_timeout: int = 60  # seconds; a longer job is stopped and tried again
+    # Chunking (Day 11). Sizes are in tokens: about 4 characters each.
     ingest_max_tries: int = 3
+    chunk_strategy: Literal["fixed", "structure"] = "structure"
+    chunk_tokens: int = 400  # the most a chunk may hold
+    chunk_overlap: int = 60  # tokens repeated between neighbours (fixed strategy only)
     db_pool_size: int = 5
     db_max_overflow: int = 5
 

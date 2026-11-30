@@ -74,6 +74,19 @@ async def test_a_file_on_disk_is_used_and_a_hand_downloaded_one_is_never_fetched
         await get_file(by_hand, tmp_path, client=None)
 
 
+async def test_a_local_file_still_requires_collection_approval(tmp_path):
+    here = tmp_path / "rules.md"
+    here.write_text("# Rules", encoding="utf-8")
+    unapproved = record(
+        1,
+        path=str(here),
+        collection_status="pending",
+        collection_evidence="",
+    )
+    with pytest.raises(Permanent, match="collection blocked"):
+        await get_file(unapproved, tmp_path, client=None)
+
+
 async def test_a_missing_file_is_downloaded_and_errors_are_sorted_into_two_kinds(tmp_path):
     def site(request: httpx.Request) -> httpx.Response:
         if request.url.path == "/robots.txt":

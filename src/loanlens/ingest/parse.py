@@ -59,6 +59,9 @@ def detect_kind(path: Path, content: bytes) -> str:
     if b"<html" in stripped[:1000].lower():
         return "html"
 
+    if suffix == ".pdf":
+        raise ParseError("unsupported_type", f"{path.name} does not contain a PDF")
+
     try:
         stripped.decode("utf-8")
         return "text"
@@ -651,10 +654,11 @@ def parse_text(path: Path, content: bytes) -> ParsedDoc:
         else:
             output.append(line)
 
+    title = headings[0] if headings else path.stem
     return ParsedDoc(
         "builtin",
         "text",
-        path.stem,
+        title,
         [ParsedPage(1, "\n".join(output), headings)],
     )
 
