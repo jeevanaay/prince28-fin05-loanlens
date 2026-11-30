@@ -50,7 +50,7 @@ async def start(
     }
 
 
-@router.get("/dead-letter", dependencies=[Depends(require_admin)])
+@router.get("/dead-letter")
 async def dead_letter(
     repo: IngestRepoDep,
     limit: Annotated[int, Query(ge=1, le=200)] = 50,
