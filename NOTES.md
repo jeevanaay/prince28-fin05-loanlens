@@ -2282,3 +2282,25 @@ Verification notes:
 ## Data Rights and Collection Scope
 
 The five OGD CSV files were registered for collection using the recorded OGD GODL-India evidence. Dataset-specific licence metadata was not independently confirmed for every file; do not interpret successful ingestion or the manifest approval field as a blanket legal clearance for all future reuse. Verify source-specific collection and reuse terms before adding further datasets.
+
+## Parser Comparison
+
+### PDF Extraction Quality
+
+| Document | Extraction Quality | Pages | Observation |
+|---|---:|---:|---|
+| PM-Vidyalaxmi Guidelines | 96.54% | 24 | Minor extraction differences |
+| Global Ed-Vantage MITC November 2024 | 99.23% | 2 | Near-identical extraction |
+| PM-Vidyalaxmi Press Release | 97.57% | 2 | Minor extraction differences |
+| PM-Vidyalaxmi Implementation Memorandum | 93.19% | 6 | Minor extraction differences |
+
+### HTML Extraction Quality
+
+| Document | Characters | Headings | Pages | Extracted Title |
+|---|---:|---:|---:|---|
+| Global Ed-Vantage Scheme | 5,639 | 5 | 1 | SBI Global Ed-Vantage Scheme |
+| Masters Degree Education Loan India and Abroad | 5,378 | 9 | 1 | Education Loan for Masters Degree Abroad |
+| Baroda Scholar Education Loan | 11,920 | 8 | 1 | Baroda Scholar |
+| Education Loan Interest Rates | 3,540 | 6 | 1 | Education Loan Scheme |
+| IB Education Loan IBA | 18,260 | 17 | 1 | Education Loan India - Study Without Limits |
+| PM-Vidyalaxmi Official Portal | 10,309 | 27 | 1 | Welcome to PM-Vidyalaxmi Portal for applying Education Loan |
