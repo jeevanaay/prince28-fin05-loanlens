@@ -1,8 +1,26 @@
 from pathlib import Path
 
 import pymupdf
+import pytest
 
-from loanlens.ingest.parse import parse_html, parse_pdf
+from loanlens.ingest.parse import ParseError, parse_file, parse_html, parse_pdf
+
+
+def test_invalid_pdf_content_is_not_treated_as_plain_text(tmp_path: Path):
+    path = tmp_path / "broken.pdf"
+    path.write_bytes(b"this is not a pdf")
+
+    with pytest.raises(ParseError, match="does not contain a PDF"):
+        parse_file(path)
+
+
+def test_text_document_uses_its_first_heading_as_title(tmp_path: Path):
+    path = tmp_path / "fees.md"
+    path.write_text("# Fee rules\n\nFees change in 2024.", encoding="utf-8")
+
+    parsed = parse_file(path)
+
+    assert parsed.title == "Fee rules"
 
 
 def test_pdf_heading_hierarchy_and_continuation(tmp_path: Path):

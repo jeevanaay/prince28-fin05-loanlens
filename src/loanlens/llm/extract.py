@@ -5,7 +5,7 @@ import json
 import time
 from dataclasses import dataclass, field
 
-from pydantic import ValidationError
+from pydantic import BaseModel, ValidationError
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
@@ -48,7 +48,7 @@ def explain(error: Exception) -> str:
 class Extraction:
     """Result of one document extraction."""
 
-    record: DocMeta | None
+    record: BaseModel | None
     attempts: int
     errors: list[str] = field(default_factory=list)
     model: str = ""
@@ -68,14 +68,15 @@ class Extraction:
 def build_messages(
     prompt: str,
     document_text: str,
+    schema: type[BaseModel] = DocMeta,
 ) -> list[dict[str, str]]:
     """Keep document content separate from extraction instructions."""
-    schema = json.dumps(DocMeta.model_json_schema(), indent=2)
+    schema_json = json.dumps(schema.model_json_schema(), indent=2)
 
     system_prompt = (
         f"{prompt.strip()}\n\n"
         "The required JSON schema is:\n"
-        f"{schema}\n\n"
+        f"{schema_json}\n\n"
         "Return an object that validates against this schema."
     )
 
@@ -94,10 +95,11 @@ async def extract(
     version: str,
     document_text: str,
     *,
+    schema: type[BaseModel] = DocMeta,
     max_attempts: int = 3,
 ) -> Extraction:
     """Extract metadata, validate it, and retry with validation feedback."""
-    messages = build_messages(prompt, document_text)
+    messages = build_messages(prompt, document_text, schema)
 
     errors: list[str] = []
     total_tokens_in = 0
@@ -120,7 +122,7 @@ async def extract(
 
         try:
             data = parse_json(result.text)
-            record = DocMeta.model_validate(data)
+            record = schema.model_validate(data)
 
             return Extraction(
                 record=record,

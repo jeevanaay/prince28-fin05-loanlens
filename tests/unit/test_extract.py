@@ -1,5 +1,5 @@
 import pytest
-from pydantic import ValidationError
+from pydantic import BaseModel, ValidationError
 
 from loanlens.db.models import Document
 from loanlens.llm.doc_meta import DocMeta
@@ -10,6 +10,12 @@ from loanlens.llm.extract import (
     pending,
 )
 from loanlens.llm.gateway import FakeLLM, LLMGateway
+
+
+class Notice(BaseModel):
+    kind: str
+    topics: list[str]
+
 
 VALID_META = {
     "doc_kind": "guideline",
@@ -80,6 +86,22 @@ async def test_extract_success():
     assert result.ok
     assert result.attempts == 1
     assert result.record.doc_kind == "guideline"
+
+
+@pytest.mark.asyncio
+async def test_extract_uses_the_supplied_schema():
+    llm = FakeLLM(script=['{"kind": "circular", "topics": ["fees"]}'])
+    gateway = LLMGateway(providers=[llm])
+
+    result = await extract(
+        gateway,
+        "Fill.",
+        "extract_v1",
+        "Fee rules",
+        schema=Notice,
+    )
+
+    assert result.record == Notice(kind="circular", topics=["fees"])
 
 
 @pytest.mark.asyncio
