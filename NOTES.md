@@ -2283,6 +2283,7 @@ Verification notes:
 
 The five OGD CSV files were registered for collection using the recorded OGD GODL-India evidence. Dataset-specific licence metadata was not independently confirmed for every file; do not interpret successful ingestion or the manifest approval field as a blanket legal clearance for all future reuse. Verify source-specific collection and reuse terms before adding further datasets.
 
+<!-- parsers:start -->
 ## Parser Comparison
 
 ### PDF Extraction Quality
@@ -2304,3 +2305,116 @@ The five OGD CSV files were registered for collection using the recorded OGD GOD
 | Education Loan Interest Rates | 3,540 | 6 | 1 | Education Loan Scheme |
 | IB Education Loan IBA | 18,260 | 17 | 1 | Education Loan India - Study Without Limits |
 | PM-Vidyalaxmi Official Portal | 10,309 | 27 | 1 | Welcome to PM-Vidyalaxmi Portal for applying Education Loan |
+<!-- parsers:end -->
+---
+
+# LoanLens – Evaluation Answer Key
+
+## Evaluation Questions 1–3: Source-Grounded Answers
+
+The following answers are based on the specified source documents.
+Page numbers refer to PDF page numbers.
+
+### Q1. What is PM-Vidyalaxmi and who is eligible?
+
+**Difficulty:** Simple
+
+**Expected Answer:**
+
+PM-Vidyalaxmi is a Government of India scheme that provides financial assistance to meritorious students pursuing higher education in eligible Quality Higher Educational Institutions (QHEIs) in India.
+
+Under the scheme, eligible students can obtain collateral-free and guarantor-free education loans to cover the cost of higher education.
+
+**Eligibility conditions:**
+- The student must secure admission to an eligible QHEI in India through merit or an open competitive examination.
+- The scheme covers students from all family income groups for the education loan.
+- Institutions must satisfy the prescribed QHEI eligibility criteria.
+- Students admitted through management quota are excluded.
+
+**Additional interest subsidy benefit:**
+- Students with annual family income up to ₹8 lakh may qualify for 3% interest subvention on education loans up to ₹10 lakh, subject to the scheme's conditions.
+- Students covered by other government scholarship or interest-subvention schemes are subject to the applicable exclusions.
+
+**Source Documents:**
+1. `PM_Vidyalaxmi_Guidelines.pdf`
+   - PDF pages 1–2: Scheme overview and eligibility.
+   - PDF page 4: QHEI eligibility criteria.
+   - Relevant sections: Scheme overview, eligibility and QHEI criteria.
+
+**Important limitation:**
+PM-Vidyalaxmi is intended for eligible institutions in India. It must not be recommended as an education-loan benefit for an MS programme in Germany.
+
+---
+
+### Q2. What is the moratorium period on SBI education loans?
+
+**Difficulty:** Simple
+
+**Expected Answer:**
+
+Under the SBI Global Ed-Vantage education loan scheme, the moratorium period is:
+
+**Course period + 6 months.**
+
+During the moratorium period:
+- Regular EMI repayment does not begin.
+- The borrower may choose to pay the interest during the course and moratorium period.
+- SBI advises borrowers to service the interest to reduce the future repayment burden.
+- If interest is not serviced, the accrued interest is added to the principal amount and recovered through EMIs.
+
+The repayment period can extend up to 15 years after completion of the course and moratorium period.
+
+**Source Document:**
+1. `SBI_Global_EdVantage_MITC_Nov2024.pdf`
+   - PDF page 1.
+   - Section 12: Repayment Holiday / Moratorium Period.
+   - Section 13: Repayment Period.
+
+---
+
+### Q3. Who qualifies for the Central Sector Interest Subsidy (CSIS)?
+
+**Difficulty:** Simple
+
+**Expected Answer:**
+
+The Central Sector Interest Subsidy (CSIS), under PM-USP, provides full interest subsidy during the moratorium period on eligible education loans for students from economically weaker sections.
+
+**Eligibility conditions:**
+- Annual gross parental/family income must not exceed ₹4.5 lakh.
+- The student must pursue an eligible technical or professional higher education course in India.
+- The institution and course must satisfy the scheme's prescribed eligibility requirements.
+- The education loan must be obtained from a scheduled commercial bank under the applicable IBA Model Education Loan Scheme.
+- The eligible loan amount for interest subsidy is limited to ₹10 lakh.
+
+The interest subsidy covers the moratorium period, generally comprising the course period plus one year.
+
+**Source Documents:**
+
+1. `PM_Vidyalaxmi_Guidelines.pdf`
+   - PDF page 3.
+   - Sections 3.2 and 5.1.
+
+2. `PM_USP_CSIS_Public_Notice.pdf`
+   - PDF page 1.
+   - Eligibility and scheme coverage.
+
+**Important limitation:**
+CSIS applies to eligible higher education courses in India. It must not be presented as an interest subsidy for an MS programme in Germany.
+
+---
+
+## Answer Key Verification Notes
+
+| Question | Expected response type | Primary source | PDF page |
+|---|---|---|---|
+| Q1 | Scheme explanation and eligibility | PM-Vidyalaxmi Guidelines | 1–2, 4 |
+| Q2 | Moratorium period and interest treatment | SBI Global Ed-Vantage MITC | 1 |
+| Q3 | Income-based subsidy eligibility | PM-Vidyalaxmi Guidelines; PM-USP CSIS Notice | 3; 1 |
+
+**Evaluation rules:**
+- Answers must be grounded in the listed source documents.
+- Include document citations and page references wherever possible.
+- Do not confuse PM-Vidyalaxmi with PM-USP CSIS.
+- Do not recommend India-specific interest subsidy schemes for overseas education.
+- If the source documents do not support an answer, do not invent eligibility conditions or figures.
