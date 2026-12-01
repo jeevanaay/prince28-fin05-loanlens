@@ -10,17 +10,16 @@ import logging
 from arq.worker import Worker
 
 from loanlens.config import Settings, get_settings
-from loanlens.db.ingest_jobs import IngestRepository
 from loanlens.db.llm_calls import DatabaseRecorder
 from loanlens.db.session import make_engine, make_sessionmaker
 from loanlens.ingest.embed import TokenPace, build_embedder
 from loanlens.ingest.fetch import make_client
 from loanlens.llm.doc_meta import DocMeta
 from loanlens.llm.gateway import build_gateway
-from loanlens.llm.prompts import latest, read_prompt
+from loanlens.llm.prompts import list_versions, load_prompt
 from loanlens.logging_setup import setup_logging
 from loanlens.workers.ingest import Pace, ingest_document
-from loanlens.workers.queue import Queue, redis_settings
+from loanlens.workers.queue import redis_settings
 
 logger = logging.getLogger("loanlens.worker")
 
@@ -40,24 +39,23 @@ async def startup(ctx: dict) -> None:
     ctx["embed_pace"] = TokenPace(settings.embed_tpm)
     if ctx["embedder"] is None:
         logger.warning("no embedding key: documents are chunked, not embedded")
-    ctx["extract"] = None
+        ctx["extract"] = None
     if ctx["gateway"].providers:
-        try:
-            version = latest(settings.prompts_dir, "extract")
-        except FileNotFoundError:
+        versions = list_versions("extract", settings.prompts_dir)
+
+        if not versions:
             logger.warning("no prompts/extract_v*.md: documents are parsed, not extracted")
         else:
-            prompt = read_prompt(settings.prompts_dir, version)
+            latest_path = versions[-1]
+            version = int(latest_path.stem.rsplit("_v", 1)[1])
+            prompt = load_prompt("extract", version, settings.prompts_dir)
+
             ctx["extract"] = {
                 "schema": DocMeta,
                 "prompt": prompt,
                 "version": version,
                 "chars": 6000,
             }
-    # Redis may have forgotten jobs (a restart without persistence). Postgres has not.
-    async with ctx["sessionmaker"]() as session:
-        lost = await Queue(ctx["redis"]).put(await IngestRepository(session).open_item_ids())
-    logger.info("worker ready, %s unfinished item(s) put back in the queue", lost)
 
 
 async def shutdown(ctx: dict) -> None:
