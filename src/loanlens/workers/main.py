@@ -1,4 +1,4 @@
-"""The worker process: uv run arq loanlens.workers.main.WorkerSettings
+"""The worker process:  uv run arq loanlens.workers.main.WorkerSettings
 
 It runs the same code as the API, with the same settings and the same database. The only
 difference is where its work comes from: Redis instead of HTTP.
@@ -11,11 +11,13 @@ from arq.worker import Worker
 
 from loanlens.config import Settings, get_settings
 from loanlens.db.ingest_jobs import IngestRepository
-from loanlens.db.llm_calls import DatabaseRecorder
+from loanlens.db.llm_calls import make_recorder
 from loanlens.db.session import make_engine, make_sessionmaker
+from loanlens.ingest.embed import TokenPace, build_embedder
 from loanlens.ingest.fetch import make_client
+from loanlens.llm.doc_meta import DocMeta
 from loanlens.llm.gateway import build_gateway
-from loanlens.llm.prompts import list_versions, load_prompt
+from loanlens.llm.prompts import latest, read_prompt
 from loanlens.logging_setup import setup_logging
 from loanlens.workers.ingest import Pace, ingest_document
 from loanlens.workers.queue import Queue, redis_settings
@@ -31,20 +33,25 @@ async def startup(ctx: dict) -> None:
     logging.getLogger("httpx").setLevel(logging.WARNING)  # one line per download is too much
     engine = make_engine(settings)
     ctx["engine"], ctx["sessionmaker"] = engine, make_sessionmaker(engine)
-    ctx["gateway"] = build_gateway(settings, DatabaseRecorder(ctx["sessionmaker"]))
-    ctx["http"] = make_client()
+    ctx["gateway"] = build_gateway(settings, make_recorder(ctx["sessionmaker"]))
+    ctx["http"] = make_client(2)
     ctx["pace"] = Pace(settings.ingest_rpm)
+    ctx["embedder"] = build_embedder(settings)  # None without a key
+    ctx["embed_pace"] = TokenPace(settings.embed_tpm)
+    if ctx["embedder"] is None:
+        logger.warning("no embedding key: documents are chunked, not embedded")
     ctx["extract"] = None
     if ctx["gateway"].providers:
-        versions = list_versions("extract")
-        if not versions:
+        try:
+            version = latest(settings.prompts_dir, "extract")
+        except FileNotFoundError:
             logger.warning("no prompts/extract_v*.md: documents are parsed, not extracted")
         else:
-            latest_path = versions[-1]
-            version = int(latest_path.stem.rsplit("_v", 1)[1])
+            prompt = read_prompt(settings.prompts_dir, version)
             ctx["extract"] = {
-                "prompt": load_prompt("extract", version),
-                "version": latest_path.stem,
+                "schema": DocMeta,
+                "prompt": prompt,
+                "version": version,
                 "chars": 6000,
             }
     # Redis may have forgotten jobs (a restart without persistence). Postgres has not.
@@ -55,6 +62,8 @@ async def startup(ctx: dict) -> None:
 
 async def shutdown(ctx: dict) -> None:
     await ctx["http"].aclose()
+    if hasattr(ctx.get("embedder"), "aclose"):
+        await ctx["embedder"].aclose()
     await ctx["engine"].dispose()
 
 

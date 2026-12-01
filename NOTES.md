@@ -2979,3 +2979,62 @@ $env:PYTHONIOENCODING = "utf-8"
 - Review the 2 tiny chunks and 2 duplicate chunks.
 - Improve OCR extraction for scanned and poorly formatted documents.
 - Preserve table and list boundaries without allowing chunks to become excessively large.
+
+### Day 12 – Corpus Embedding
+
+- Embedding model: `gemini-embedding-001`
+- Dimensions: 768
+- Chunking strategy: `structure`
+- Total chunk texts: 142
+- First batch: 32 embedded, 2 API requests, 10,916 tokens, 18 seconds
+- Remaining batch: 110 embedded, 7 API requests, 28,577 tokens, 62 seconds
+- Total embedded: 142
+- Total tokens: 39,493
+- Total API requests: 9
+- Final cache verification: 142 cached, 0 to embed, 0 API requests
+
+**Result:** Successfully embedded the complete corpus. Re-running the script confirmed that cached embeddings are reused without additional API requests.
+
+## D12 · Embedding models compared
+
+<!-- embeddings:start -->
+| Model @ size | Hit@5 | MRR | Vectors | MB | ms per question | Best score: answerable (median) | unanswerable (max) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| gemini-embedding-001 @ 768 | 100% | 0.56 | 144 | 0.4 | 177 | 0.75 | 0.73 |
+| gemini-embedding-2 @ 768 | 100% | 0.79 | 144 | 0.4 | 170 | 0.77 | 0.74 |
+| gemini-embedding-001 @ 256 | 100% | 0.69 | 144 | 0.1 | 389 | 0.81 | 0.81 |
+
+Rank of the first right chunk for every answerable question (- = not in the top 20):
+
+| # | Question | gemini-embedding-001 @ 768 | gemini-embedding-2 @ 768 | gemini-embedding-001 @ 256 |
+|---|---|---:|---:|---:|
+| 1 | What is PM-Vidyalaxmi and who is eligible? | 4 | 1 | 4 |
+| 2 | What is the moratorium period on SBI education loans? | 1 | 1 | 1 |
+| 3 | Who qualifies for the Central Sector Interest Subsidy? | 1 | 1 | 1 |
+| 4 | I need ₹20 lakh for a 2-year MS in Germany; my family income is ₹6 lakh and we own a house. Compare 3 education loan options with EMI, total interest and collateral needed. | 3 | 1 | 2 |
+| 5 | Compare collateral rules for education loans of ₹7.5 lakh and ₹15 lakh at SBI and Bank of Baroda. | 4 | 4 | 4 |
+| 7 | What margin money do I need for an education loan to study abroad? | 2 | 3 | 1 |
+| 8 | Does interest accumulate during the moratorium period, and how does it affect my EMI? | 2 | 1 | 1 |
+| 9 | Can I receive an interest subsidy if my family income is below the scheme's annual income limit? | 1 | 1 | 1 |
+| 10 | Which documents should I prepare when applying for an education loan for an MS in Germany? | 4 | 2 | 4 |
+<!-- embeddings:end -->
+
+### D12 · Embeddings
+
+- First full corpus embedding: 142 chunk texts, 9 API requests, approximately 1.33 minutes (80 seconds).
+- Second run: embedded=0, requests=0 (all embeddings served from cache).
+- Model comparison:
+  - `gemini-embedding-001` @ 768: Hit@5 100%, MRR 0.56.
+  - `gemini-embedding-2` @ 768: Hit@5 100%, MRR 0.79.
+  - `gemini-embedding-001` @ 256: Hit@5 100%, MRR 0.69.
+- I chose `gemini-embedding-001` at 256 numbers because all three configurations achieved 100% Hit@5, and 256 dimensions uses the least storage (0.1 MB).
+- Gemini 2 @ 768 achieved the highest MRR (0.79), while Gemini 001 @ 256 provides the smallest vector storage.
+- No answerable question was missed at Hit@5. Question 6 was intentionally unanswerable.
+- Best score of unanswerable question 6 for the selected model: 0.81.
+- Lowest best score of an answerable question for the selected model: 0.711.
+
+### One thing that went wrong today, and how I fixed it
+
+- Initial retrieval evaluation returned incorrect Hit@5 results because document-name normalization did not handle punctuation and separators consistently.
+- Fixed the normalization by removing all non-alphanumeric characters before matching document names.
+- Re-ran the comparison and verified the corrected results.
