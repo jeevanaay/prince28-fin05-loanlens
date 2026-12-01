@@ -1,0 +1,10 @@
+﻿{"q":"What is PM-Vidyalaxmi and who is eligible?","expect":[{"doc":"PM_Vidyalaxmi_Guidelines","page":1},{"doc":"PM_Vidyalaxmi_Guidelines","page":2},{"doc":"PM_Vidyalaxmi_Guidelines","page":4}]}
+{"q":"What is the moratorium period on SBI education loans?","expect":[{"doc":"SBI_Global_EdVantage","page":1}]}
+{"q":"Who qualifies for the Central Sector Interest Subsidy?","expect":[{"doc":"PM_Vidyalaxmi_Guidelines","page":3},{"doc":"PM_USP_CSIS_Public_Notice","page":1}]}
+{"q":"I need ₹20 lakh for a 2-year MS in Germany; my family income is ₹6 lakh and we own a house. Compare 3 education loan options with EMI, total interest and collateral needed.","expect":[{"doc":"SBI_Global_EdVantage","page":1},{"doc":"SBI_Global_EdVantage"},{"doc":"SBI_Education_Loan_Interest_Rates"},{"doc":"Baroda_Scholar"},{"doc":"Bank_of_Baroda_Retail_Loan_Interest_Rates"},{"doc":"Canara_Masters_Degree_Abroad"},{"doc":"Canara_Retail_Lending_Rates"}]}
+{"q":"Compare collateral rules for education loans of ₹7.5 lakh and ₹15 lakh at SBI and Bank of Baroda.","expect":[{"doc":"SBI_Global_EdVantage","page":1},{"doc":"Baroda_Scholar"}]}
+{"q":"Will my education loan be approved?","expect":[]}
+{"q":"What margin money do I need for an education loan to study abroad?","expect":[{"doc":"SBI_Global_EdVantage","page":1},{"doc":"SBI_Global_EdVantage"},{"doc":"Baroda_Scholar"},{"doc":"Canara_Masters_Degree_Abroad"}]}
+{"q":"Does interest accumulate during the moratorium period, and how does it affect my EMI?","expect":[{"doc":"SBI_Global_EdVantage","page":1}]}
+{"q":"Can I receive an interest subsidy if my family income is below the scheme's annual income limit?","expect":[{"doc":"PM_Vidyalaxmi_Guidelines","page":3},{"doc":"PM_Vidyalaxmi_Guidelines","page":4},{"doc":"PM_Vidyalaxmi_Guidelines","page":6},{"doc":"PM_USP_CSIS_Public_Notice","page":1}]}
+{"q":"Which documents should I prepare when applying for an education loan for an MS in Germany?","expect":[{"doc":"SBI_Global_EdVantage"},{"doc":"Baroda_Scholar"},{"doc":"Canara_Masters_Degree_Abroad"}]}

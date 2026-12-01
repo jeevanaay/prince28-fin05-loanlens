@@ -1,4 +1,4 @@
-"""One job = one document: get the file, parse it, extract its record, cut it into chunks.
+"""One job = one document: get the file, parse it, extract its record, chunk it, embed it.
 
 A job can run twice (the worker died, or a retry). That is safe, because every step first
 checks what is already in the database: a document is identified by its content hash.
@@ -20,6 +20,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from loanlens.db.chunks import ChunkRepository
 from loanlens.db.models import Document, IngestItem, Page
 from loanlens.ingest.chunk import chunk_pages
+from loanlens.ingest.embed import EmbeddingError, embed_chunks
 from loanlens.ingest.fetch import HostGate, Manifest, Robots, fetch_one
 from loanlens.ingest.parse import ParseError, parse_file
 from loanlens.ingest.store import store_parse_failure, store_parsed_document
@@ -122,7 +123,7 @@ async def get_file(
     problem = fetched.error or f"Download ended with status: {fetched.status}"
     if fetched.status == "blocked" or "404" in problem:
         raise Permanent(problem)
-    raise RuntimeError(problem)
+    raise RuntimeError(problem)  # 5xx, timeout: the queue tries again in 30 s
 
 
 async def process(ctx: dict, session: AsyncSession, item: IngestItem) -> tuple[str, int]:
@@ -187,6 +188,22 @@ async def process(ctx: dict, session: AsyncSession, item: IngestItem) -> tuple[s
         )
         await chunks.replace(document, settings.chunk_strategy, pieces)
         status = "done"
+    embedder = ctx.get("embedder")  # None without a key: chunks are stored, not embedded
+    if embedder:
+        try:
+            made = await embed_chunks(
+                session,
+                embedder,
+                settings.chunk_strategy,
+                batch=settings.embed_batch,
+                pace=ctx.get("embed_pace"),
+                document_id=document.id,
+            )
+        except EmbeddingError as error:
+            if error.status in (400, 401, 403, 404):  # a wrong key or model: retrying won't help
+                raise Permanent(f"embed: {error}") from error
+            raise  # 429, 5xx, network: the queue tries again in 30 s
+        status = "done" if made["embedded"] else status
     if problem:
         raise Permanent(problem)
     return status, pages

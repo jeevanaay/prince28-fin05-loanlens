@@ -114,3 +114,20 @@ Generate the latest collection report with:
 ```powershell
 uv run python scripts/dataset_report.py
 ```
+
+## Vectors (Day 12)
+
+<!-- vectors:start -->
+Measured today: 144 chunks from 45 pages = 3.2 chunks per page, 39,601 tokens.
+
+| | Today | Full target (1,500 pages) |
+|---|---|---|
+| Chunks | 144 | 4,800 |
+| Vectors at 768 numbers | 0.4 MB | 14.7 MB |
+| The same at 3072 numbers | 1.8 MB | 59.0 MB |
+| The same at 256 numbers | 0.1 MB | 4.9 MB |
+| Embedding everything once, list price | Rs 0.56 | Rs 18.81 |
+
+Rule: memory = chunks x numbers per vector x 4 bytes. Allow the same again for the index.
+For 1,000,000 chunks at 768 numbers: 3.1 GB of vectors.
+<!-- vectors:end -->
