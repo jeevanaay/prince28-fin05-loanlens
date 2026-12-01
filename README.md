@@ -941,3 +941,74 @@ Each chunk stores:
 - `scripts/chunk_corpus.py` – Generate chunks for the document corpus.
 - `scripts/chunk_stats.py` – Inspect chunk statistics.
 - `scripts/check_db.py` – Check database connectivity.
+
+## Day 12 – Embedding Pipeline & Vector Capacity
+
+### Overview
+
+Implemented the embedding pipeline for LoanLens to convert document chunks into vector representations for semantic retrieval. Added a database-backed embedding cache to avoid redundant API calls and reduce embedding costs.
+
+### Key Implementations
+
+**1. Embedding Cache**
+- Added an `embedding_cache` table using SQLAlchemy and Alembic migration.
+- Uses SHA-256 content hashing, embedding model and dimensions as a composite primary key.
+- Stores generated embedding vectors for reuse.
+- Prevents unnecessary API calls when the same content is embedded again.
+
+**2. Corpus Embedding Pipeline**
+- Implemented `src/loanlens/ingest/embed.py`.
+- Added `scripts/embed_corpus.py` to generate embeddings for the document corpus.
+- Integrated the embedding process into the ingestion worker.
+- Supports configurable embedding models and dimensions.
+
+**3. Retrieval Evaluation Dataset**
+- Created `eval/retrieval_set.jsonl` containing 10 evaluation questions.
+- Includes 9 answerable questions and 1 intentionally unanswerable question.
+- Added evaluation utilities to measure retrieval performance.
+
+**4. Embedding Model Comparison**
+
+Compared three configurations:
+
+| Embedding Configuration | Dimensions | Hit@5 | MRR |
+|---|---:|---:|---:|
+| gemini-embedding-001 | 768 | 100% | 0.56 |
+| gemini-embedding-2 | 768 | 100% | 0.79 |
+| gemini-embedding-001 | 256 | 100% | 0.69 |
+
+**Selected Configuration:** `gemini-embedding-001` with 256 dimensions.
+
+The 256-dimensional configuration was selected because all three configurations achieved 100% Hit@5, while the selected configuration offered lower vector storage requirements.
+
+**5. Vector Capacity Estimation**
+- Added `scripts/vector_capacity.py`.
+- Estimated storage requirements for a target corpus of 1,500 pages.
+- Documented vector storage calculations in `docs/CAPACITY.md`.
+
+### Implementation Results
+
+| Metric | Result |
+|---|---:|
+| Source pages | 45 |
+| Total chunks | 142 |
+| Total embedding tokens | 39,493 |
+| API requests | 9 |
+| Embedding dimensions | 256 (selected configuration) |
+| Second-run cache hits | 142 |
+| Second-run API requests | 0 |
+
+### Storage Estimation
+
+For a target corpus of 1,500 pages:
+
+- Estimated chunks: 4,800
+- Storage at 256 dimensions: approximately 4.9 MB
+- Storage at 768 dimensions: approximately 14.7 MB
+- Storage at 3,072 dimensions: approximately 59.0 MB
+
+These estimates cover raw vector storage, excluding index overhead.
+
+### Key Outcome
+
+Successfully implemented and integrated the embedding pipeline with persistent caching, retrieval evaluation, model comparison and capacity estimation. Re-running the corpus embedding process confirmed that all 142 existing embeddings were retrieved from the cache without additional API requests.
