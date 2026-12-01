@@ -11,7 +11,7 @@ from arq.worker import Worker
 
 from loanlens.config import Settings, get_settings
 from loanlens.db.ingest_jobs import IngestRepository
-from loanlens.db.llm_calls import make_recorder
+from loanlens.db.llm_calls import DatabaseRecorder
 from loanlens.db.session import make_engine, make_sessionmaker
 from loanlens.ingest.embed import TokenPace, build_embedder
 from loanlens.ingest.fetch import make_client
@@ -33,7 +33,7 @@ async def startup(ctx: dict) -> None:
     logging.getLogger("httpx").setLevel(logging.WARNING)  # one line per download is too much
     engine = make_engine(settings)
     ctx["engine"], ctx["sessionmaker"] = engine, make_sessionmaker(engine)
-    ctx["gateway"] = build_gateway(settings, make_recorder(ctx["sessionmaker"]))
+    ctx["gateway"] = build_gateway(settings, DatabaseRecorder(ctx["sessionmaker"]))
     ctx["http"] = make_client(2)
     ctx["pace"] = Pace(settings.ingest_rpm)
     ctx["embedder"] = build_embedder(settings)  # None without a key
