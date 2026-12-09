@@ -1,12 +1,15 @@
+import logging
 import os
 
 from fastapi import APIRouter, Request, Response
 from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
 
 from loanlens.api.deps import SessionDep, SettingsDep
 from loanlens.db.session import get_pool_status
 
 router = APIRouter(tags=["health"])
+logger = logging.getLogger(__name__)
 
 
 @router.api_route("/health", methods=["GET", "HEAD"])
@@ -29,7 +32,8 @@ async def ready(
     try:
         await session.execute(text("SELECT 1"))
         checks = {"database": True}
-    except Exception:
+    except SQLAlchemyError:
+        logger.exception("database readiness check failed")
         checks = {"database": False}
 
     ok = all(checks.values())

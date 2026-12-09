@@ -2,6 +2,7 @@ from types import SimpleNamespace
 
 import pytest
 from pydantic import ValidationError
+from sqlalchemy.exc import SQLAlchemyError
 
 from loanlens.api.deps import (
     get_app_settings,
@@ -42,7 +43,7 @@ def test_ready_is_503_when_database_unavailable(client):
 
     class UnavailableSession:
         async def execute(self, statement):
-            raise RuntimeError("Database unavailable")
+            raise SQLAlchemyError("Database unavailable")
 
     async def unavailable_session():
         yield UnavailableSession()
