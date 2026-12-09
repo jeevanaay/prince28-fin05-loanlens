@@ -6,20 +6,58 @@ on:
     workflows: ["LoanLens CI"]
     types: [completed]
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      expected_neon_branch_id:
+        description: "Exact production Neon branch ID from the Neon console"
+        required: true
+        type: string
+      neon_snapshot_reference:
+        description: "Neon snapshot or restore-point reference created before recovery"
+        required: true
+        type: string
+      snapshot_verification:
+        description: "Confirm the snapshot exists and was verified against the production target"
+        required: true
+        type: choice
+        options:
+          - "NO - do not run recovery"
+          - "I_VERIFIED_THE_NEON_SNAPSHOT"
+        default: "NO - do not run recovery"
+      confirmation:
+        description: "Explicitly authorize the verified baseline adoption"
+        required: true
+        type: choice
+        options:
+          - "NO - do not run recovery"
+          - "ADOPT_VERIFIED_SCHEMA_AS_687_BASELINE"
+        default: "NO - do not run recovery"
 
 permissions:
   contents: read
 
+concurrency:
+  group: loanlens-production-deploy
+  cancel-in-progress: false
+
 jobs:
   deploy-and-smoke-test:
     name: Migrate, deploy and smoke test
+    environment: production
 
     if: >-
       ${{
-        github.event.workflow_run.event == 'push' &&
-        github.event.workflow_run.conclusion == 'success' &&
-        github.event.workflow_run.head_branch == 'main' &&
-        github.event.workflow_run.head_repository.full_name == github.repository
+        (
+          github.event_name == 'workflow_run' &&
+          github.event.workflow_run.event == 'push' &&
+          github.event.workflow_run.conclusion == 'success' &&
+          github.event.workflow_run.head_branch == 'main' &&
+          github.event.workflow_run.head_repository.full_name == github.repository
+        ) ||
+        (
+          github.event_name == 'workflow_dispatch' &&
+          github.ref == 'refs/heads/main'
+        )
       }}
 
     runs-on: ubuntu-latest
@@ -29,7 +67,7 @@ jobs:
       - name: Checkout tested commit
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.workflow_run.head_sha }}
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -41,6 +79,41 @@ jobs:
 
       - name: Install project dependencies
         run: uv sync --frozen
+
+      - name: Preflight production target before recovery or migration
+        env:
+          APP_ENV: production
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          EXPECTED_NEON_BRANCH_ID: ${{ vars.LOANLENS_PRODUCTION_NEON_BRANCH_ID }}
+          CONFIRMED_NEON_BRANCH_ID: ${{ inputs.expected_neon_branch_id }}
+          NEON_SNAPSHOT_REFERENCE: ${{ inputs.neon_snapshot_reference }}
+          SNAPSHOT_VERIFICATION_CONFIRMATION: ${{ inputs.snapshot_verification }}
+          LOANLENS_BASELINE_ADOPTION_CONFIRM: ${{ inputs.confirmation }}
+          PREFLIGHT_MODE: ${{ github.event_name == 'workflow_dispatch' && 'recovery' || 'standard' }}
+        run: uv run python scripts/preflight_production_migration.py --mode "$PREFLIGHT_MODE"
+
+      - name: Adopt verified production schema baseline
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          APP_ENV: production
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          EXPECTED_NEON_BRANCH_ID: ${{ vars.LOANLENS_PRODUCTION_NEON_BRANCH_ID }}
+          CONFIRMED_NEON_BRANCH_ID: ${{ inputs.expected_neon_branch_id }}
+          NEON_SNAPSHOT_REFERENCE: ${{ inputs.neon_snapshot_reference }}
+          SNAPSHOT_VERIFICATION_CONFIRMATION: ${{ inputs.snapshot_verification }}
+          LOANLENS_BASELINE_ADOPTION_CONFIRM: ${{ inputs.confirmation }}
+        run: uv run python scripts/adopt_database_baseline.py
+
+      - name: Preflight production target before Alembic upgrade
+        env:
+          APP_ENV: production
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          EXPECTED_NEON_BRANCH_ID: ${{ vars.LOANLENS_PRODUCTION_NEON_BRANCH_ID }}
+          CONFIRMED_NEON_BRANCH_ID: ${{ inputs.expected_neon_branch_id }}
+          NEON_SNAPSHOT_REFERENCE: ${{ inputs.neon_snapshot_reference }}
+          SNAPSHOT_VERIFICATION_CONFIRMATION: ${{ inputs.snapshot_verification }}
+          LOANLENS_BASELINE_ADOPTION_CONFIRM: ${{ inputs.confirmation }}
+        run: uv run python scripts/preflight_production_migration.py --mode standard
 
       - name: Run production database migrations
         env:
@@ -79,7 +152,7 @@ jobs:
 
       - name: Wait for production deployment and verify commit
         env:
-          EXPECTED_COMMIT: ${{ github.event.workflow_run.head_sha }}
+          EXPECTED_COMMIT: ${{ github.event.workflow_run.head_sha || github.sha }}
         run: |
           set -euo pipefail
 
