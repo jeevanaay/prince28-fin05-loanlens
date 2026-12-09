@@ -510,6 +510,11 @@ docker compose up --build -d
 ```
 
 This starts the services defined in the Compose configuration, including the database, migrations, and API.
+The dedicated `migrate` service applies Alembic revisions before the API starts; the application
+container itself only starts Uvicorn. In production, the GitHub CD workflow is the sole migration
+runner and must complete successfully before it triggers the Render deployment.
+See the [production migration recovery runbook](docs/PRODUCTION_RECOVERY.md) for the approval-gated
+baseline adoption procedure.
 
 **Verify running services:**
 
