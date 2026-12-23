@@ -3082,3 +3082,39 @@ Planning Time: 0.113 ms
 Execution Time: 0.546 ms
 ```
 <!-- index:end -->
+## D13 · Search
+
+### Retrieval evaluation
+
+- Question 1: Top matching result at rank 1, score 0.8126.
+- Question 6 (unanswerable): Top score 0.5921.
+- Score gap: 0.2205.
+
+### Filter test
+
+- Filter tried: `?doc_kind=guideline`
+- Result: 3 results returned successfully (HTTP 200).
+- Invalid filter: `?Bad-Name=test` → HTTP 400.
+
+### HNSW tuning
+
+- `ef_search` kept: 40.
+- Reason: 100% recall@10 and the lowest measured p95 latency (43.4 ms) among the tested HNSW settings.
+- Note: EXPLAIN ANALYZE chose a sequential scan for the small 144-vector dataset, so HNSW performance was not independently demonstrated by that query plan.
+
+### Live production verification
+
+- Live URL: https://prince28-fin05-loanlens.onrender.com/v1/search
+- Question: What is PM-Vidyalaxmi and who is eligible?
+- HTTP status: 200 OK.
+- Results returned: 3.
+- Top similarity score: 0.8121.
+- Response time: 0.341 seconds (341 ms), measured while awake.
+
+### One thing that went wrong today, and how I fixed it
+
+The initial live URL `https://loanlens.onrender.com` returned HTTP 404.
+I checked the repository README and GitHub workflow, identified the correct URL as `https://prince28-fin05-loanlens.onrender.com`, and retested.
+
+The correct URL initially returned 404 for `/v1/search` because Render was running an older commit.
+The GitHub Actions deployment completed successfully, Render deployed commit `76ae89e`, and the live search endpoint returned HTTP 200.
