@@ -3038,3 +3038,47 @@ Rank of the first right chunk for every answerable question (- = not in the top 
 - Initial retrieval evaluation returned incorrect Hit@5 results because document-name normalization did not handle punctuation and separators consistently.
 - Fixed the normalization by removing all non-alphanumeric characters before matching document names.
 - Re-ran the comparison and verified the corrected results.
+### Vector Search — Retrieval Score Comparison
+
+| Query | Top Similarity Score |
+|---|---:|
+| What is PM-Vidyalaxmi and who is eligible? | 0.8126 |
+| Will my loan be approved? | 0.5921 |
+
+Score gap: 0.2205
+
+The relevant query scores significantly higher than the
+unanswerable query. These scores will help calibrate the
+retrieval refusal threshold.
+
+## D13 · The index: recall against speed
+
+<!-- index:start -->
+144 vectors, 50 queries, k = 10.
+
+| Search | recall@10 | p95 ms | median ms |
+|---|---|---|---|
+| Exact (no index) | 100% | 58.4 | 40.0 |
+| HNSW, ef_search = 10 | 100% | 86.0 | 40.6 |
+| HNSW, ef_search = 40 | 100% | 43.4 | 40.0 |
+| HNSW, ef_search = 100 | 100% | 71.3 | 40.6 |
+
+EXPLAIN ANALYZE (ef_search = 10):
+
+```
+Limit  (cost=90.96..90.99 rows=10 width=12) (actual time=0.515..0.516 rows=10.00 loops=1)
+  Buffers: shared hit=373
+  ->  Sort  (cost=90.96..91.18 rows=87 width=12) (actual time=0.513..0.514 rows=10.00 loops=1)
+        Sort Key: ((embedding <=> '[...]'::vector))
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=373
+        ->  Seq Scan on chunks  (cost=0.00..89.08 rows=87 width=12) (actual time=0.057..0.487 rows=144.00 loops=1)
+              Filter: ((embedding IS NOT NULL) AND ((strategy)::text = 'structure'::text))
+              Rows Removed by Filter: 165
+              Buffers: shared hit=373
+Planning:
+  Buffers: shared hit=1
+Planning Time: 0.113 ms
+Execution Time: 0.546 ms
+```
+<!-- index:end -->

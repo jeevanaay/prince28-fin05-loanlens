@@ -19,6 +19,11 @@ class DatabaseRecorder:
             await session.commit()
 
 
+def make_recorder(session_factory):
+    """Create a database recorder for LLM gateway calls."""
+    return DatabaseRecorder(session_factory)
+
+
 class UsageRepository:
     """Read daily LLM usage and estimated costs."""
 

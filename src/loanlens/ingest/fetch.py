@@ -22,6 +22,7 @@ MAX_CONCURRENCY = 4
 PER_HOST_DELAY = 0.5
 MAX_RETRIES = 3
 ATTEMPT_TIMEOUT = 45.0
+RETRYABLE = frozenset({429, *range(500, 600)})
 
 
 def utc_now() -> str:

@@ -186,44 +186,39 @@ class Chunk(Base):
     document_id: Mapped[int] = mapped_column(
         ForeignKey("documents.id", ondelete="CASCADE"), index=True
     )
-    # A chunk may point at a bigger chunk of the same section.
+    # small-to-big: a chunk may point at a bigger chunk of the same section (kind "parent")
     parent_id: Mapped[int | None] = mapped_column(
         ForeignKey("chunks.id", ondelete="CASCADE"), index=True
     )
-    strategy: Mapped[str] = mapped_column(String(20))
-    ordinal: Mapped[int]
+    strategy: Mapped[str] = mapped_column(String(20))  # fixed or structure
+    ordinal: Mapped[int]  # position inside the document, in reading order
     kind: Mapped[str] = mapped_column(String(10), server_default="text")
-    page_no: Mapped[int]
+    page_no: Mapped[int]  # the page a citation points to
     page_end: Mapped[int]
     headings: Mapped[list[str]] = mapped_column(JSONB, server_default="[]")
-
-    # Copied from the document, so filtered search does not need a join.
+    # Copied from the document, so that a filtered search never needs a join.
     metadata_: Mapped[dict[str, Any]] = mapped_column("metadata", JSONB, server_default="{}")
-
     tokens: Mapped[int]
-    sha256: Mapped[str] = mapped_column(String(64), index=True)
+    sha256: Mapped[str] = mapped_column(String(64), index=True)  # of the text: the cache key
     text: Mapped[str] = mapped_column(Text)
-    embedding: Mapped[list[float] | None] = mapped_column(Vector(768), nullable=True)
+    # The chunk as a point in space. 768 must equal EMBED_DIMS. Empty until the chunk is indexed.
+    embedding: Mapped[list[float] | None] = mapped_column(Vector(768))
 
     __table_args__ = (
-        UniqueConstraint(
-            "document_id",
-            "strategy",
-            "ordinal",
-            name="uq_chunks_position",
+        UniqueConstraint("document_id", "strategy", "ordinal", name="uq_chunks_position"),
+        # HNSW: a graph that finds near neighbours without comparing with every row
+        Index(
+            "ix_chunks_embedding_hnsw",
+            "embedding",
+            postgresql_using="hnsw",
+            postgresql_with={"m": 16, "ef_construction": 64},
+            postgresql_ops={"embedding": "vector_cosine_ops"},
         ),
         Index(
             "ix_chunks_metadata_gin",
             "metadata",
             postgresql_using="gin",
             postgresql_ops={"metadata": "jsonb_path_ops"},
-        ),
-        Index(
-            "ix_chunks_embedding_hnsw",
-            "embedding",
-            postgresql_using="hnsw",
-            postgresql_ops={"embedding": "vector_cosine_ops"},
-            postgresql_with={"m": 16, "ef_construction": 64},
         ),
     )
 
