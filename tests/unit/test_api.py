@@ -12,6 +12,14 @@ from loanlens.api.deps import (
 from loanlens.config import Settings
 
 
+async def available_session():
+    class AvailableSession:
+        async def execute(self, statement):
+            return SimpleNamespace(scalar=lambda: 1)
+
+    yield AvailableSession()
+
+
 def test_health_is_ok(client):
     r = client.get("/health")
     assert r.status_code == 200
@@ -33,7 +41,10 @@ def test_health_supports_head(client):
 
 
 def test_ready_when_database_available(client):
+    client.app.dependency_overrides[get_db_session] = available_session
+
     r = client.get("/ready")
+
     assert r.status_code == 200
     assert r.json()["checks"]["database"] is True
 

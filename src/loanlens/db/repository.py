@@ -1,5 +1,6 @@
 """Database operations for LoanLens documents."""
 
+import re
 from typing import Any, Literal
 
 from sqlalchemy import BigInteger, Text, cast, func, select
@@ -7,6 +8,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from loanlens.db.models import Document
+
+FILTER_KEY = re.compile(r"^[a-zA-Z_][a-zA-Z0-9_]*$")
 
 SortField = Literal[
     "external_id",

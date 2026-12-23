@@ -26,6 +26,7 @@ from loanlens.ingest.parse import ParseError, parse_file
 from loanlens.ingest.store import store_parse_failure, store_parsed_document
 from loanlens.llm.doc_meta import DocMeta
 from loanlens.llm.extract import document_text, extract, save
+from loanlens.retrieval.vector import index_embeddings
 
 logger = logging.getLogger("loanlens.worker")
 GITHUB_BLOB = re.compile(r"^https://github\.com/([^/]+/[^/]+)/blob/[^/]+/(.+)$")
@@ -203,7 +204,14 @@ async def process(ctx: dict, session: AsyncSession, item: IngestItem) -> tuple[s
             if error.status in (400, 401, 403, 404):  # a wrong key or model: retrying won't help
                 raise Permanent(f"embed: {error}") from error
             raise  # 429, 5xx, network: the queue tries again in 30 s
-        status = "done" if made["embedded"] else status
+        indexed = await index_embeddings(
+            session,
+            embedder.model,
+            embedder.dims,
+            settings.chunk_strategy,
+            document.id,
+        )
+        status = "done" if made["embedded"] or indexed else status
     if problem:
         raise Permanent(problem)
     return status, pages

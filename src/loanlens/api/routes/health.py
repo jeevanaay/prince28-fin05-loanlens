@@ -2,10 +2,8 @@ import logging
 import os
 
 from fastapi import APIRouter, Request, Response
-from sqlalchemy import text
-from sqlalchemy.exc import SQLAlchemyError
 
-from loanlens.api.deps import SessionDep, SettingsDep
+from loanlens.api.deps import DbCheckDep, SettingsDep
 from loanlens.db.session import get_pool_status
 
 router = APIRouter(tags=["health"])
@@ -25,24 +23,17 @@ def health(settings: SettingsDep) -> dict[str, str]:
 
 @router.get("/ready")
 async def ready(
-    session: SessionDep,
+    database_ok: DbCheckDep,
     response: Response,
 ) -> dict:
     """Readiness: can this instance connect to the database?"""
-    try:
-        await session.execute(text("SELECT 1"))
-        checks = {"database": True}
-    except SQLAlchemyError:
-        logger.exception("database readiness check failed")
-        checks = {"database": False}
+    checks = {"database": database_ok}
 
-    ok = all(checks.values())
-
-    if not ok:
+    if not database_ok:
         response.status_code = 503
 
     return {
-        "status": "ready" if ok else "not_ready",
+        "status": "ready" if database_ok else "not_ready",
         "checks": checks,
     }
 
